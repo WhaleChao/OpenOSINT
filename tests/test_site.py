@@ -34,10 +34,11 @@ def test_law_enforcement_brief_is_one_page_and_matches_the_page(tmp_path):
     pytest.importorskip("reportlab")  # pdf extra
     import build_le_brief
 
-    fresh = tmp_path / "brief.pdf"
-    assert build_le_brief.build(build_le_brief.extract(build_le_brief.PAGE.read_text()), fresh) == 1
+    blocks = build_le_brief.extract(build_le_brief.PAGE.read_text())
+    assert build_le_brief.build(blocks, tmp_path / "brief.pdf") == 1
+    # Compares the page text the PDF was built from, not PDF bytes (they vary by reportlab version).
     # Rebuild with: python scripts/build_le_brief.py
-    assert fresh.read_bytes() == build_le_brief.OUT.read_bytes()
+    assert build_le_brief.fingerprint(blocks).encode() in build_le_brief.OUT.read_bytes()
 
 
 def test_docs_show_the_current_version():

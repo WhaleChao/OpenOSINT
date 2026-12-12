@@ -32,7 +32,7 @@ endobj
 endobj
 6 0 obj
 <<
-/Author (Tommaso Bertocchi) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+/Author (Tommaso Bertocchi) /CreationDate (D:20000101000000+00'00') /Creator (\(unspecified\)) /Keywords (brief-sha256:e9dabd489c2874950170bed010be50d938cb44c555276d65ffb281781c247249) /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
   /Subject (https://openosint.tech/law-enforcement/) /Title (OpenOSINT for law enforcement: one-page brief) /Trapped /False
 >>
 endobj
@@ -57,12 +57,12 @@ xref
 0000000333 00000 n 
 0000000536 00000 n 
 0000000604 00000 n 
-0000000947 00000 n 
-0000001006 00000 n 
+0000001024 00000 n 
+0000001083 00000 n 
 trailer
 <<
 /ID 
-[<35df675d1d96145ceae3f6c514ce2e98><35df675d1d96145ceae3f6c514ce2e98>]
+[<614f5ab274e23ef515bdbc635426a2d7><614f5ab274e23ef515bdbc635426a2d7>]
 % ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
 /Info 6 0 R
@@ -70,5 +70,5 @@ trailer
 /Size 9
 >>
 startxref
-3284
+3361
 %%EOF

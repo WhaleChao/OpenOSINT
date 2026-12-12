@@ -10,6 +10,8 @@ Fails if the brief no longer fits on one page.
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -68,6 +70,14 @@ def extract(html: str) -> dict[str, list[str]]:
     return parser.blocks
 
 
+def fingerprint(blocks: dict[str, list[str]]) -> str:
+    """Hash of the page text the brief is built from; stored in the PDF so a test can spot a stale brief.
+
+    ponytail: hashes the text, not the PDF bytes, which change between reportlab versions.
+    """
+    return "brief-sha256:" + hashlib.sha256(json.dumps(blocks, sort_keys=True).encode()).hexdigest()
+
+
 def build(blocks: dict[str, list[str]], out: Path) -> int:
     """Write the PDF and return its page count."""
     from xml.sax.saxutils import escape
@@ -117,7 +127,7 @@ def build(blocks: dict[str, list[str]], out: Path) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm,
                             bottomMargin=16 * mm, title="OpenOSINT for law enforcement: one-page brief",
-                            author="Tommaso Bertocchi", subject=PAGE_URL)
+                            author="Tommaso Bertocchi", subject=PAGE_URL, keywords=fingerprint(blocks))
     doc.build(story)
     return doc.page
 
