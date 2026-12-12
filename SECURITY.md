@@ -7,8 +7,8 @@ Older versions are not patched — please upgrade before reporting.
 
 | Version | Supported |
 |---------|-----------|
-| 2.25.x (latest) | ✅ |
-| < 2.25.0 | ❌ |
+| Latest release | ✅ |
+| Older releases | ❌ |
 
 ---
 
@@ -63,6 +63,12 @@ We will keep you informed at each step. If you have not heard back within 72 hou
 - Web UI / FastAPI server (`openosint/web_server.py`)
 - All tool integrations under `openosint/tools/`
 - Dependency vulnerabilities that directly affect users of this package
+- The hosted Investigator Board at `app.openosint.tech`, reported through the same channels above
+
+### Rules for testing the hosted Board
+
+- Do not test against other users' accounts or data. Use only an account you created yourself.
+- Do not run denial-of-service tests.
 
 ### Out of scope
 

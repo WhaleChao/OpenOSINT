@@ -22,8 +22,8 @@ scripts:
 
 <section class="wrap band" style="padding-bottom: 40px" aria-label="Summary">
   <div class="statement">
-    <p class="big">Police, prosecutors, financial intelligence units and other public bodies can run OpenOSINT on their own infrastructure, or use the hosted Investigator Board at no cost.</p>
-    <p class="side">No licence fee, no payment details. If you want to, tell us afterwards what worked and what did not.</p>
+    <p class="big" data-brief="what">Police, prosecutors, financial intelligence units and other public bodies can run OpenOSINT on their own infrastructure, or use the hosted Investigator Board at no cost.</p>
+    <p class="side">No licence fee, no payment details. If you want to, tell us afterwards what worked and what did not. <a href="/law-enforcement/openosint-law-enforcement-brief.pdf" download>Download the one-page brief (PDF)</a>.</p>
   </div>
 </section>
 
@@ -49,7 +49,7 @@ scripts:
     <div class="option">
       <p class="kicker">Option A &middot; Self-hosted</p>
       <h2>Run it on your own machines</h2>
-      <p>The open-source agent, MIT licensed. Pair it with a local model through Ollama or any OpenAI-compatible server, so prompts and case notes stay on your hardware.</p>
+      <p data-brief="self-hosted">The open-source agent, MIT licensed. Pair it with a local model through Ollama or any OpenAI-compatible server, so prompts and case notes stay on your hardware.</p>
       <pre data-nocopy><code>$ uvx openosint web
 <span class="cm"># or, from a clone of the repository</span>
 $ docker compose up --build</code></pre>
@@ -60,17 +60,33 @@ $ docker compose up --build</code></pre>
       </ul>
       <a class="btn" href="/docs/install/">Self-hosting guide <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h11M7 2l5 5-5 5"/></svg></a>
     </div>
-    <div class="option option-dark">
+    <div class="option option-dark" id="hosted">
       <p class="kicker">Option B &middot; Hosted</p>
       <h2>Free access to the Investigator Board</h2>
-      <p>The hosted case board: company lookups with sources, confirmed connections and a signed PDF report. Free for verified public agencies.</p>
+      <p data-brief="hosted">The hosted case board: company lookups with sources, confirmed connections and a signed PDF report. Free for verified public agencies.</p>
       <ol class="steps">
-        <li><b>1</b><span>Email <a href="mailto:commercial@openosint.tech?subject=Law%20enforcement%20access">commercial@openosint.tech</a> from your official address</span></li>
-        <li><b>2</b><span>Use the subject &ldquo;Law enforcement access&rdquo;</span></li>
-        <li><b>3</b><span>We check the address by hand and open your account</span></li>
+        <li><b>1</b><span data-brief="access">Email <a href="mailto:commercial@openosint.tech?subject=Law%20enforcement%20access">commercial@openosint.tech</a> from your official address</span></li>
+        <li><b>2</b><span data-brief="access">Use the subject &ldquo;Law enforcement access&rdquo;</span></li>
+        <li><b>3</b><span data-brief="access">We check by hand that the address belongs to a public body, and reply within 5 working days</span></li>
       </ol>
       <a class="btn btn-secondary" href="mailto:commercial@openosint.tech?subject=Law%20enforcement%20access">Request access by email <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h11M7 2l5 5-5 5"/></svg></a>
     </div>
+  </div>
+</section>
+
+<section class="band band-grey" aria-labelledby="facts">
+  <div class="wrap">
+    <p class="label">Facts</p>
+    <h2 class="h-light" id="facts" style="max-width:760px;margin-bottom:56px">What a unit asks first.</h2>
+    <div class="four six">
+      <div><h3>Who is responsible</h3><p>OpenOSINT is provided by Tommaso Bertocchi, Trieste, Italy, who is the controller for account data on the hosted board. <a href="https://app.openosint.tech/terms" rel="noopener">Terms</a> &middot; <a href="https://app.openosint.tech/privacy" rel="noopener">Privacy</a></p></div>
+      <div><h3>How an agency is verified</h3><p>You write from your official address. We check by hand that the address belongs to a public body, and reply within 5 working days. <a href="#hosted">Request access</a></p></div>
+      <div><h3>Where the board is hosted</h3><p>On Heroku, with the database in the EU; database backups may be stored in the United States. Answers are written by Anthropic&rsquo;s models, processed in the United States and other countries. <a href="https://app.openosint.tech/privacy#cloud" rel="noopener">Privacy, Cloud section</a></p></div>
+      <div><h3>Data Processing Agreement</h3><p>For personal data processed through your searches, your agency is the controller and we act as your processor under our published DPA. <a href="https://app.openosint.tech/cloud/dpa" rel="noopener">Data Processing Agreement</a></p></div>
+      <div><h3>What happens to case data</h3><p data-brief="case">Saved cases are encrypted in your browser with a key only you hold, so we cannot read them at rest. When you ask the assistant a question, the case facts in that request are sent in plaintext, inside TLS, to our server and on to Anthropic to write the answer. Anthropic deletes API inputs and outputs within 30 days, and may keep them longer if they are flagged under its Usage Policy or the law requires it. If data must not leave your network, use Option A: self-hosted with a local model.</p><p style="margin-top:8px"><a href="https://app.openosint.tech/methodology#hosting" rel="noopener">Methodology, encryption</a> &middot; <a href="https://app.openosint.tech/methodology#ai" rel="noopener">Methodology, AI model</a> &middot; <a href="https://app.openosint.tech/privacy" rel="noopener">Privacy</a></p></div>
+      <div><h3>Reporting a vulnerability</h3><p>Report privately through GitHub&rsquo;s advisory form or by email, not in a public issue. We acknowledge within 72 hours. <a href="https://github.com/OpenOSINT/OpenOSINT/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a></p></div>
+    </div>
+    <p style="margin:48px 0 0"><a class="btn btn-secondary" href="/law-enforcement/openosint-law-enforcement-brief.pdf" download>Download the one-page brief (PDF) <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5"/></svg></a></p>
   </div>
 </section>
 
@@ -79,11 +95,11 @@ $ docker compose up --build</code></pre>
     <div>
       <p class="label">Data</p>
       <h2 class="h-light" id="leaves">What leaves your network</h2>
-      <p style="margin:0;font-size:18px;line-height:1.6;color:var(--body)">Self-hosted with a local model, OpenOSINT sends nothing to us: the code has no telemetry, analytics, update checks or error reporting. Traffic leaves your network only to the public sources your investigators choose to query; to the target itself, for active checks you opt in to; to an AI provider, only if you configure a remote one; and to EOX for satellite map tiles when someone opens the Globe view. This is based on a review of our own code. Review the optional third-party binaries (sherlock, holehe, sublist3r, phoneinfoga) under your own policy.</p>
+      <p data-brief="leaves" style="margin:0;font-size:18px;line-height:1.6;color:var(--body)">Self-hosted with a local model, OpenOSINT sends nothing to us: the code has no telemetry, analytics, update checks or error reporting. Traffic leaves your network only to the public sources your investigators choose to query; to the target itself, for active checks you opt in to; to an AI provider, only if you configure a remote one; and to EOX for satellite map tiles when someone opens the Globe view. This is based on a review of our own code. Review the optional third-party binaries (sherlock, holehe, sublist3r, phoneinfoga) under your own policy.</p>
     </div>
     <div class="card">
       <h3>Passive is not anonymous</h3>
-      <p>Passive tools query public third-party sources such as DNS, RDAP or news archives, and those services see the queries they receive. Plan operational security as you would for any online research.</p>
+      <p data-brief="leaves">Passive tools query public third-party sources such as DNS, RDAP or news archives, and those services see the queries they receive. Plan operational security as you would for any online research.</p>
     </div>
   </div>
 </section>
@@ -96,6 +112,23 @@ $ docker compose up --build</code></pre>
     <div><h3>A person decides</h3><p>The investigator confirms or discards each item before it reaches a report.</p></div>
     <div><h3>AI use log</h3><p>Board reports list every lookup the assistant ran and every item confirmed.</p></div>
     <div><h3>Published method</h3><p>How reports are built is documented on the <a href="https://app.openosint.tech/methodology" rel="noopener">methodology page</a>.</p></div>
+  </div>
+</section>
+
+<section class="wrap band" aria-labelledby="instructors" style="padding-top:0">
+  <div class="cols">
+    <div class="option">
+      <p class="kicker">For OSINT instructors</p>
+      <h2 id="instructors">Teach with a real case</h2>
+      <p>If you train police officers or public-sector investigators, you get free access to the Investigator Board for your course. Write from your work address and tell us which course you teach.</p>
+      <a class="btn" href="mailto:commercial@openosint.tech?subject=Instructor%20access">Ask for instructor access <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 7h11M7 2l5 5-5 5"/></svg></a>
+    </div>
+    <div class="card" style="background:var(--band-grey)">
+      <h3>A ready-made exercise: the Azerbaijani Laundromat</h3>
+      <p>Starting from one of the four UK firms at the core of OCCRP&rsquo;s 2017 reporting, the sample case follows public registers only: a shared registered office, two offshore members, and the LLPs they hold together.</p>
+      <p>Students can rebuild the registry trail, then compare it with the published report, including its section on what the registers do not show. The report&rsquo;s AI use log lists every lookup the assistant ran.</p>
+      <p><a href="https://app.openosint.tech/cases/azerbaijani-laundromat?utm_source=openosint_tech&amp;utm_medium=referral&amp;utm_campaign=law_enforcement" rel="noopener">Open the sample case</a></p>
+    </div>
   </div>
 </section>
 

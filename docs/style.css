@@ -198,7 +198,7 @@ td.needs code { white-space: nowrap; }
 .four { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .four > div { border-top: 1px solid var(--ink); padding-top: 20px; }
 @media (min-width: 600px) { .four { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1200px) { .four { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1200px) { .four { grid-template-columns: repeat(4, 1fr); } .four.six { grid-template-columns: repeat(3, 1fr); } }
 .four h3 { margin: 0 0 10px; font-size: 22px; font-weight: 500; }
 .four p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--body); }
 .faq { border-top: 1px solid var(--line-strong); }

@@ -30,6 +30,16 @@ def test_site_checks_pass_on_the_committed_site():
     assert check_site.run_checks() == []
 
 
+def test_law_enforcement_brief_is_one_page_and_matches_the_page(tmp_path):
+    pytest.importorskip("reportlab")  # pdf extra
+    import build_le_brief
+
+    fresh = tmp_path / "brief.pdf"
+    assert build_le_brief.build(build_le_brief.extract(build_le_brief.PAGE.read_text()), fresh) == 1
+    # Rebuild with: python scripts/build_le_brief.py
+    assert fresh.read_bytes() == build_le_brief.OUT.read_bytes()
+
+
 def test_docs_show_the_current_version():
     for page in ("docs/index.html", "docs/install/index.html"):
         assert f"Version {_version()}" in (ROOT / "docs" / page).read_text(encoding="utf-8")
